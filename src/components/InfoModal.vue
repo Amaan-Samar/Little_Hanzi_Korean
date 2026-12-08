@@ -35,7 +35,37 @@
 
           <!-- ================= TAB: Learn ================= -->
           <div v-show="activeTab === 'learn'">
-            <!-- App Info -->
+
+            <!-- Learning Resources -->
+            <div class="mb-6">
+              <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-3">Learning Resources</label>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <a
+                  v-for="resource in resources"
+                  :key="resource.name"
+                  :href="resource.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group block p-4 bg-white border border-black/5 rounded-xl hover:border-purple-200 hover:shadow-md transition-all duration-200 hover:-translate-y-0.5"
+                >
+                  <div class="flex items-start gap-3">
+                    <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-purple-50 flex items-center justify-center group-hover:bg-purple-100 transition-colors duration-200">
+                      <span class="text-lg">{{ resource.icon }}</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <h4 class="text-sm font-semibold text-gray-800 group-hover:text-purple-700 transition-colors duration-200">
+                        {{ resource.name }}
+                      </h4>
+                      <p class="text-xs text-slate-500 mt-0.5 line-clamp-2">
+                        {{ resource.description }}
+                      </p>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+                        <!-- App Info -->
             <div class="mb-6">
               <h2 class="text-xl font-bold text-gray-800 mb-2">About Little Hanzi Korean</h2>
               <p class="text-sm text-slate-600 leading-relaxed">
@@ -65,35 +95,6 @@
                   <span>Double-click (or double-tap) any paragraph to bookmark it for later</span>
                 </li>
               </ul>
-            </div>
-
-            <!-- Learning Resources -->
-            <div class="mb-6">
-              <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-3">Learning Resources</label>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <a
-                  v-for="resource in resources"
-                  :key="resource.name"
-                  :href="resource.url"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="group block p-4 bg-white border border-black/5 rounded-xl hover:border-purple-200 hover:shadow-md transition-all duration-200 hover:-translate-y-0.5"
-                >
-                  <div class="flex items-start gap-3">
-                    <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-purple-50 flex items-center justify-center group-hover:bg-purple-100 transition-colors duration-200">
-                      <span class="text-lg">{{ resource.icon }}</span>
-                    </div>
-                    <div class="flex-1 min-w-0">
-                      <h4 class="text-sm font-semibold text-gray-800 group-hover:text-purple-700 transition-colors duration-200">
-                        {{ resource.name }}
-                      </h4>
-                      <p class="text-xs text-slate-500 mt-0.5 line-clamp-2">
-                        {{ resource.description }}
-                      </p>
-                    </div>
-                  </div>
-                </a>
-              </div>
             </div>
 
             <!-- Author appreciation card -->
@@ -215,7 +216,7 @@
 
           <!-- Persistent credit line, visible on both tabs -->
           <p class="mt-6 pt-4 border-t border-gray-100 text-center text-[11px] text-slate-400">
-            Made with 🇰🇷 by
+            Made with love for 🇰🇷 by
             <a
               :href="author.githubUrl"
               target="_blank"
@@ -262,56 +263,35 @@ const author = {
 const authorAvatarFailed = ref(false)
 
 const resources = [
-  // --- News (real reading practice) ---
   {
-    name: 'Naver News',
-    icon: '🇰🇷',
-    url: 'https://news.naver.com/',
-    description: 'South Korea\'s largest news portal with comprehensive coverage in Korean.'
+    name: 'Maeil Business',
+    icon: 'https://static.mk.co.kr/favicon_new.ico',
+    url: 'https://www.mk.co.kr/',
+    description: 'One of South Korea\'s representative economic newspapers, with comprehensive coverage of domestic economics, industry, stocks, real estate, and global economy.'
   },
   {
-    name: 'Naver (포털)',
-    icon: '🟢',
-    url: 'https://www.naver.com/',
-    description: 'Korea\'s biggest web portal — news, blogs, dictionary, and webtoons all in one place.'
+    name: 'Chosun Ilbo',
+    icon: 'https://www.arcxp.com/resizer/v2/3PL776BZYVDZNNQHI2YWGVKJ6I.png?quality=80&auth=473ab4c7459c9433071dececfef85ec38cbdcb61c69d39fbfba016137eee9d87&width=700&height=466',
+    url: 'https://biz.chosun.com',
+    description: 'Chosun Ilbo\'s economic news channel, providing in-depth coverage of business, finance, and technology news,'
   },
   {
-    name: 'Naver Dictionary (사전)',
-    icon: '📖',
-    url: 'https://dict.naver.com/',
-    description: 'Naver\'s dictionary — Korean–English, Korean–Korean, hanja, idioms, and example sentences.'
+    name: 'hankyung',
+    icon: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVjQoZ6qGkjWo4yTIcCdnEREAxjJgcjI06Jo6FKurfTcp80VLsdJzwtnTf&s=10',
+    url: 'https://www.hankyung.com/',
+    description: 'Chosun Ilbo\'s economic news channel, providing in-depth coverage of business, finance, and technology news,'
   },
   {
     name: 'KBS News',
-    icon: '📺',
+    icon: 'https://play-lh.googleusercontent.com/z3rWgfIJD-cNymtwb1eTdZKhyfjfBPhmSoqGd8UduCiVCLgmeigqIt5azoWAhIg4tirqx8zb7da2I1ZN5_-v0Q=w240-h480',
     url: 'https://news.kbs.co.kr/',
     description: 'Major Korean broadcasting network with news articles in Korean.'
   },
   {
     name: 'Hankyoreh',
-    icon: '📰',
-    url: 'https://www.hani.co.kr/',
-    description: 'Progressive Korean newspaper with quality journalism.'
-  },
-  {
-    name: 'Chosun Ilbo',
-    icon: '📋',
-    url: 'https://www.chosun.com/',
-    description: 'One of Korea\'s major newspapers with diverse content.'
-  },
-
-  // --- Learning / reference ---
-  {
-    name: 'Talk To Me In Korean',
-    icon: '🎓',
-    url: 'https://talktomeinkorean.com/',
-    description: 'Popular Korean learning website with lessons and resources.'
-  },
-  {
-    name: 'Korean Grammar Dictionary',
-    icon: '📚',
-    url: 'https://www.korean-grammar.com/',
-    description: 'Comprehensive Korean grammar reference and learning tool.'
+    icon: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnqPrv35Mxovty7RMECq89h5jF2-HojF6J6iUbJW32iapE4geEU9aPg9fy&s=10',
+    url: 'https://www.kdi.re.kr/research/topicList?cd=B',
+    description: 'South Korea\'s official economic think tank. If to get macroeconomic data, policy reports, and in-depth research.'
   }
 ]
 

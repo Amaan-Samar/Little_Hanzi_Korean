@@ -49,8 +49,17 @@
                   class="group block p-4 bg-white border border-black/5 rounded-xl hover:border-purple-200 hover:shadow-md transition-all duration-200 hover:-translate-y-0.5"
                 >
                   <div class="flex items-start gap-3">
-                    <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-purple-50 flex items-center justify-center group-hover:bg-purple-100 transition-colors duration-200">
-                      <span class="text-lg">{{ resource.icon }}</span>
+                    <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-purple-50 flex items-center justify-center overflow-hidden group-hover:bg-purple-100 transition-colors duration-200">
+                      <img
+                        v-if="!resource.iconFailed"
+                        :src="resource.icon"
+                        :alt="resource.name"
+                        class="w-6 h-6 object-contain"
+                        loading="lazy"
+                        referrerpolicy="no-referrer"
+                        @error="resource.iconFailed = true"
+                      />
+                      <span v-else class="text-lg">🔗</span>
                     </div>
                     <div class="flex-1 min-w-0">
                       <h4 class="text-sm font-semibold text-gray-800 group-hover:text-purple-700 transition-colors duration-200">
@@ -262,38 +271,43 @@ const author = {
 }
 const authorAvatarFailed = ref(false)
 
-const resources = [
+const resources = ref([
   {
     name: 'Maeil Business',
     icon: 'https://static.mk.co.kr/favicon_new.ico',
     url: 'https://www.mk.co.kr/',
-    description: 'One of South Korea\'s representative economic newspapers, with comprehensive coverage of domestic economics, industry, stocks, real estate, and global economy.'
+    description: 'One of South Korea\'s representative economic newspapers, with comprehensive coverage of domestic economics, industry, stocks, real estate, and global economy.',
+    iconFailed: false
   },
   {
     name: 'Chosun Ilbo',
-    icon: 'https://www.arcxp.com/resizer/v2/3PL776BZYVDZNNQHI2YWGVKJ6I.png?quality=80&auth=473ab4c7459c9433071dececfef85ec38cbdcb61c69d39fbfba016137eee9d87&width=700&height=466',
+    icon: 'https://biz.chosun.com/pf/resources/icons/favicon_chosun.png?d=489',
     url: 'https://biz.chosun.com',
-    description: 'Chosun Ilbo\'s economic news channel, providing in-depth coverage of business, finance, and technology news,'
+    description: 'Chosun Ilbo\'s economic news channel, providing in-depth coverage of business, finance, and technology news,',
+    iconFailed: false
   },
   {
     name: 'hankyung',
-    icon: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVjQoZ6qGkjWo4yTIcCdnEREAxjJgcjI06Jo6FKurfTcp80VLsdJzwtnTf&s=10',
+    icon: 'https://www.hankyung.com/favicon.ico',
     url: 'https://www.hankyung.com/',
-    description: 'Chosun Ilbo\'s economic news channel, providing in-depth coverage of business, finance, and technology news,'
+    description: 'Chosun Ilbo\'s economic news channel, providing in-depth coverage of business, finance, and technology news,',
+    iconFailed: false
   },
   {
     name: 'KBS News',
-    icon: 'https://play-lh.googleusercontent.com/z3rWgfIJD-cNymtwb1eTdZKhyfjfBPhmSoqGd8UduCiVCLgmeigqIt5azoWAhIg4tirqx8zb7da2I1ZN5_-v0Q=w240-h480',
+    icon: 'https://news.kbs.co.kr/favicon.ico',
     url: 'https://news.kbs.co.kr/',
-    description: 'Major Korean broadcasting network with news articles in Korean.'
+    description: 'Major Korean broadcasting network with news articles in Korean.',
+    iconFailed: false
   },
   {
     name: 'Hankyoreh',
-    icon: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnqPrv35Mxovty7RMECq89h5jF2-HojF6J6iUbJW32iapE4geEU9aPg9fy&s=10',
+    icon: 'https://www.kdi.re.kr/res/img/favicon.png',
     url: 'https://www.kdi.re.kr/research/topicList?cd=B',
-    description: 'South Korea\'s official economic think tank. If to get macroeconomic data, policy reports, and in-depth research.'
+    description: 'South Korea\'s official economic think tank. If to get macroeconomic data, policy reports, and in-depth research.',
+    iconFailed: false
   }
-]
+])
 
 const siblingApps = ref([
   {
